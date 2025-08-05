@@ -1,0 +1,38 @@
+dir.create("Module_I")
+patient_info <- read.csv(file.choose())
+View(patient_info)
+str(patient_info)
+patient_info$gender_fac <- as.factor(patient_info$gender)
+class(patient_info$gender_fac)
+str(patient_info)
+patient_info$gender_fac <- factor(patient_info$gender_fac,
+                                                levels = c("Female", "Male")
+              )
+levels(patient_info$gender_fac)
+patient_info$diagnosis_fac <- as.factor(patient_info$diagnosis)
+class(patient_info$diagnosis)
+str(patient_info$diagnosis)
+View(patient_info)
+patient_info$diagnosis_fac <- factor(patient_info$diagnosis_fac,
+                                                   levels = c("Cancer", "Normal")
+              )
+levels(patient_info$diagnosis)
+patient_info$diagnosis_num <- ifelse(patient_info$diagnosis_fac == "Cancer", 1, 0)
+class(patient_info$diagnosis_num)
+patient_info$diagnosis_num
+patient_info$smoker_fac <- as.factor(patient_info$smoker)
+patient_info$smoker_fac
+patient_info$smoker_fac <- factor(patient_info$smoker_fac,
+                                                levels = c("No", "Yes")
+              )
+levels(patient_info$smoker_fac)
+patient_info$smoker_num <- ifelse(patient_info$smoker_fac == "No", 0 , 1)
+patient_info$smoker_num
+class(patient_info$smoker_num)
+write.csv(patient_info, file = "clean_data/patient_info_clean.csv")
+dir.create("Module_I/data_raw")
+dir.create("Module_I/clean_data")
+dir.create("Module_I/results")
+dir.create("Module_I/scripts")
+dir.create("Module_I/plots")
+write.csv(patient_info, file = "Module_I/clean_data/patient_info_clean.csv")
